@@ -1612,6 +1612,50 @@ html:not(.js) .cem-map-wrap { display: none; }
 .cem-item--free .cem-price { padding: 6px 12px; background: var(--gold-gradient); color: #14110D; letter-spacing: .04em; }
 .cem-note a { color: inherit; font-weight: 600; white-space: nowrap; }
 
+/* ---------- "Безплатно" emphasis, map page notes ---------- */
+.free-word {
+  color: var(--gold-text, var(--gold-light));
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.cem-item--free .cem-price {
+  padding: 8px 14px;
+  font-size: .875rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px -6px rgba(143, 110, 46, .6);
+}
+.cem-tip--free em { font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.cem-map-hint { color: var(--ink, var(--ivory)); font-size: .9375rem; opacity: .8; }
+
+.cem-more {
+  display: grid;
+  gap: 24px 40px;
+  margin-top: clamp(36px, 5vw, 52px);
+  padding: clamp(24px, 3.6vw, 40px);
+  border: 1px solid var(--line-gold);
+  background: var(--surface, var(--charcoal));
+}
+@media (min-width: 900px) {
+  .cem-more { grid-template-columns: 1fr 1fr; }
+  .cem-more-call { grid-column: 1 / -1; }
+}
+.cem-more-item { display: flex; gap: 16px; align-items: flex-start; }
+.cem-more-item > .icon { flex: none; width: 26px; height: 26px; margin-top: 4px; color: var(--gold); }
+.cem-more-item h3 {
+  color: var(--ink, var(--ivory));
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.cem-more-item p { margin-top: 8px; color: var(--ink, var(--ivory)); font-size: 1rem; line-height: 1.6; }
+.cem-more-call { display: flex; justify-content: center; }
+
 /* Six menu items: keep them on one line on smaller laptops */
 .nav-link { white-space: nowrap; }
 @media (min-width: 1025px) and (max-width: 1179px) {
