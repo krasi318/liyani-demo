@@ -228,4 +228,75 @@
       item.classList.toggle('is-open', willOpen);
     });
   });
+
+  /* ---------- Photo viewer: click a photo to see it larger ---------- */
+  (function () {
+    var links = toArray(document.querySelectorAll('[data-lightbox]'));
+    // Without <dialog> support the links simply open the large image.
+    if (!links.length || typeof HTMLDialogElement !== 'function') return;
+    var svg = function (name) { return '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-' + name + '"/></svg>'; };
+    var dlg = document.createElement('dialog');
+    dlg.className = 'lightbox';
+    dlg.setAttribute('aria-label', 'Снимка');
+    dlg.innerHTML =
+      '<p class="lightbox-count" aria-live="polite"></p>' +
+      '<figure class="lightbox-figure"><img class="lightbox-img" alt=""><figcaption class="lightbox-caption"></figcaption></figure>' +
+      '<button class="lightbox-btn lightbox-prev" type="button" aria-label="Предишна снимка">' + svg('arrow') + '</button>' +
+      '<button class="lightbox-btn lightbox-next" type="button" aria-label="Следваща снимка">' + svg('arrow') + '</button>' +
+      '<button class="lightbox-btn lightbox-close" type="button" aria-label="Затворете">' + svg('close') + '</button>';
+    document.body.appendChild(dlg);
+    var img = dlg.querySelector('.lightbox-img');
+    var cap = dlg.querySelector('.lightbox-caption');
+    var count = dlg.querySelector('.lightbox-count');
+    var prev = dlg.querySelector('.lightbox-prev');
+    var next = dlg.querySelector('.lightbox-next');
+    var group = [], index = 0, opener = null, touchX = null;
+
+    function show(i) {
+      index = (i + group.length) % group.length;
+      var a = group[index];
+      var thumb = a.querySelector('img');
+      img.src = a.getAttribute('href');
+      img.alt = thumb ? thumb.alt : '';
+      cap.textContent = a.getAttribute('data-caption') || '';
+      count.textContent = group.length > 1 ? (index + 1) + ' / ' + group.length : '';
+      prev.hidden = next.hidden = group.length < 2;
+    }
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        var name = a.getAttribute('data-lightbox');
+        group = links.filter(function (l) { return l.getAttribute('data-lightbox') === name; });
+        opener = a;
+        show(group.indexOf(a));
+        dlg.showModal();
+        root.classList.add('lightbox-open');
+        dlg.querySelector('.lightbox-close').focus();
+      });
+    });
+    prev.addEventListener('click', function () { show(index - 1); });
+    next.addEventListener('click', function () { show(index + 1); });
+    dlg.querySelector('.lightbox-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) {
+      if (e.target === dlg || e.target.classList.contains('lightbox-figure')) dlg.close();
+    });
+    dlg.addEventListener('keydown', function (e) {
+      if (group.length < 2) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+    });
+    dlg.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', function (e) {
+      if (touchX === null || group.length < 2) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 50) show(dx > 0 ? index - 1 : index + 1);
+    });
+    dlg.addEventListener('close', function () {
+      root.classList.remove('lightbox-open');
+      img.removeAttribute('src');
+      if (opener) opener.focus();
+    });
+  })();
 })();
