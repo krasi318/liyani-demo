@@ -1661,6 +1661,34 @@ html:not(.js) .cem-map-wrap { display: none; }
 .cem-more-item p { margin-top: 8px; color: var(--ink, var(--ivory)); font-size: 1rem; line-height: 1.6; }
 .cem-more-call { display: flex; justify-content: center; }
 
+/* ---------- Quick links (burial page → plots map, funeral goods) ---------- */
+.quick-links {
+  display: grid;
+  gap: 16px;
+  max-width: 900px;
+  margin: clamp(28px, 4vw, 40px) auto 0;
+}
+@media (min-width: 768px) { .quick-links { grid-template-columns: 1fr 1fr; } }
+.quick-link {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 22px;
+  border: 1px solid var(--gold);
+  background: var(--surface, var(--charcoal));
+  color: var(--ink, var(--ivory));
+  text-decoration: none;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), background-color .3s;
+}
+.quick-link .card-icon { flex: none; margin: 0; }
+.quick-link-text { flex: 1; }
+.quick-link-text strong { display: block; font-family: var(--font-serif); font-size: 1.375rem; font-weight: 600; line-height: 1.2; }
+.quick-link-text span { display: block; margin-top: 4px; color: var(--muted); font-size: .9375rem; line-height: 1.45; }
+.quick-link > .icon { flex: none; width: 22px; height: 22px; color: var(--gold); transition: transform .3s var(--ease); }
+.quick-link:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -18px rgba(143, 110, 46, .55); }
+.quick-link:hover > .icon { transform: translateX(4px); }
+.quick-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
 /* Six menu items: keep them on one line on smaller laptops */
 .nav-link { white-space: nowrap; }
 @media (min-width: 1025px) and (max-width: 1179px) {
