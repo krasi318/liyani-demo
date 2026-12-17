@@ -934,14 +934,17 @@ html:not(.js) .tabpanel[hidden] { display: block; }
   margin-top: 36px;
   padding: 22px 26px;
   border: 1px solid var(--line-gold);
-  background: rgba(201, 164, 92, .05);
-  color: var(--gold-light);
-  font-family: var(--font-serif);
-  font-size: 1.3125rem;
-  font-style: italic;
-  line-height: 1.4;
+  border-left: 3px solid var(--gold);
+  background: rgba(201, 164, 92, .08);
+  color: var(--ink, var(--ivory));
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-style: normal;
+  line-height: 1.6;
 }
-.note .icon { width: 26px; height: 26px; }
+.note .icon { width: 26px; height: 26px; flex: none; color: var(--gold); }
+.note strong { color: var(--gold-text, var(--gold-light)); font-weight: 700; }
+.note a { color: inherit; font-weight: 700; white-space: nowrap; }
 .center-link { margin-top: 32px; text-align: center; }
 
 /* ---------- FAQ accordion ---------- */
@@ -1323,7 +1326,7 @@ html:not(.js) .faq-panel { grid-template-rows: 1fr; visibility: visible; }
   color: var(--gold-text, var(--gold-light));
 }
 .price-note { max-width: 960px; margin: clamp(32px, 5vw, 48px) auto 0; }
-.price-note strong { font-weight: 600; }
+.price-note strong { font-weight: 700; }
 .hero-price {
   margin-top: 18px;
   color: var(--muted);
