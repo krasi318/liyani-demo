@@ -1538,6 +1538,82 @@ html.lightbox-open { overflow: hidden; }
 }
 @keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
 
+/* ---------- Burial plots map (grobni-mesta.html) ---------- */
+.cem-layout { display: grid; gap: 24px; margin-top: clamp(32px, 5vw, 48px); }
+@media (min-width: 1025px) {
+  .cem-layout { grid-template-columns: minmax(0, 1.75fr) minmax(300px, 1fr); align-items: start; }
+}
+.cem-map-wrap { position: relative; z-index: 0; }   /* keeps map layers under the sticky header */
+html:not(.js) .cem-map-wrap { display: none; }
+.cem-map {
+  height: clamp(360px, 62vh, 600px);
+  border: 1px solid var(--line-gold);
+  background: var(--surface, var(--charcoal));
+}
+.cem-map.leaflet-container { font-family: var(--font-sans); }
+.cem-map .leaflet-tile-pane { filter: grayscale(.6) sepia(.22) brightness(1.02); }
+.cem-map .leaflet-control-attribution a { color: inherit; }
+.cem-map-hint { margin-top: 10px; color: var(--muted); font-size: .875rem; }
+
+.cem-marker { background: none; border: 0; }
+.cem-pin {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 3px solid #FBF8F2;
+  border-radius: 50%;
+  background: #C9A45C;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  transition: transform .2s ease, background-color .2s ease;
+}
+.cem-marker:hover .cem-pin, .cem-marker.is-active .cem-pin { transform: scale(1.3); background: #8F6E2E; }
+.cem-marker--free .cem-pin { background: #14110D; border-color: #C9A45C; box-shadow: 0 0 0 6px rgba(201, 164, 92, .35), 0 2px 8px rgba(0, 0, 0, .35); }
+.cem-marker--free:hover .cem-pin, .cem-marker--free.is-active .cem-pin { background: #14110D; }
+.cem-marker:focus-visible { outline: 2px solid #8F6E2E; outline-offset: 4px; border-radius: 50%; }
+
+.leaflet-tooltip.cem-tip {
+  padding: 10px 14px;
+  border: 1px solid #C9A45C;
+  border-radius: 0;
+  background: #14110D;
+  color: #F2ECE1;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6);
+  font: 400 .8125rem/1.4 var(--font-sans);
+  white-space: nowrap;
+}
+.cem-tip strong { display: block; color: #F2ECE1; font-family: var(--font-serif); font-size: 1.125rem; font-weight: 600; }
+.cem-tip span { display: block; color: #A8A196; }
+.cem-tip em { display: block; margin-top: 4px; color: #E8CF95; font-style: normal; font-weight: 600; }
+.leaflet-tooltip-top.cem-tip::before { border-top-color: #C9A45C; }
+
+.cem-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 600px) and (max-width: 1024px) { .cem-list { grid-template-columns: 1fr 1fr; } }
+.cem-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 18px;
+  border: 1px solid var(--line);
+  background: var(--surface, var(--charcoal));
+  color: var(--ink, var(--ivory));
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .25s, box-shadow .25s;
+}
+.cem-item:hover, .cem-item.is-active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+.cem-item:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.cem-text strong { display: block; font-family: var(--font-serif); font-size: 1.1875rem; font-weight: 600; line-height: 1.2; }
+.cem-text span { display: block; margin-top: 2px; color: var(--muted); font-size: .8125rem; }
+.cem-price { flex: none; color: var(--muted); font-size: .8125rem; font-weight: 600; text-align: right; }
+.cem-item--free { border-color: var(--gold); }
+.cem-item--free .cem-price { padding: 6px 12px; background: var(--gold-gradient); color: #14110D; letter-spacing: .04em; }
+.cem-note a { color: inherit; font-weight: 600; white-space: nowrap; }
+
+.cem-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) grayscale(.7) sepia(.25) brightness(.8) contrast(.95); }
+
 /* Six menu items: keep them on one line on smaller laptops */
 .nav-link { white-space: nowrap; }
 @media (min-width: 1025px) and (max-width: 1179px) {

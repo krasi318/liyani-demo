@@ -17,7 +17,7 @@ MAIN = "Лияни-микс"
 KEEP = {"versii.html"}
 
 def copy_site(src, dst, live_url=None):
-    for d in ("assets", "css", "js"):
+    for d in ("assets", "css", "js", "vendor"):
         if (dst / d).exists():
             shutil.rmtree(dst / d)
         shutil.copytree(src / d, dst / d, ignore=shutil.ignore_patterns("logo-original.png"))
