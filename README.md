@@ -1,15 +1,17 @@
 # ЛИЯНИ – demo with all three versions
 
-A demo for the client to compare the three versions of the website and choose one.
+The client chose the mixed version, so it is the main site at the root link. The other versions are still
+reachable through `versii.html`.
 
 ```
-index.html     chooser page: three buttons, Тъмна / Светла / Комбинирана
+index.html …   the main site: the mixed version (the customer's choice), all its pages at the root
+versii.html    chooser page: three buttons, Тъмна / Светла / Комбинирана
 dark/          copy of the "Лияни" folder (dark version)
 light/         copy of the "Лияни-светла" folder (light version)
-mix/           copy of the "Лияни-микс" folder (mixed version)
-tools/         update_demo.py – refreshes the three copies
+mix/           copy of the mixed version, so links sent earlier keep working
+tools/         update_demo.py – refreshes all copies
 .nojekyll      tells GitHub Pages to serve the files as they are
-robots.txt     keeps search engines out of the demo
+robots.txt     keeps search engines out of the demo for now
 ```
 
 ## Hosting on GitHub Pages
