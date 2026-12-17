@@ -20,7 +20,7 @@ def copy_site(src, dst, live_url=None):
     for d in ("assets", "css", "js", "vendor"):
         if (dst / d).exists():
             shutil.rmtree(dst / d)
-        shutil.copytree(src / d, dst / d, ignore=shutil.ignore_patterns("logo-original.png"))
+        shutil.copytree(src / d, dst / d, ignore=shutil.ignore_patterns("logo-original.png", "new"))
     for old in dst.glob("*.html"):
         if old.name not in KEEP:
             old.unlink()

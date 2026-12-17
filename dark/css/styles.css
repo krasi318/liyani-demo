@@ -1690,6 +1690,22 @@ html:not(.js) .cem-map-wrap { display: none; }
 .quick-link:hover > .icon { transform: translateX(4px); }
 .quick-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
+/* ---------- Galleries for the agency's own photos ---------- */
+.gallery--catalog, .gallery--tall, .gallery--sprays { grid-template-columns: 1fr 1fr; }
+@media (max-width: 599px) { .gallery--catalog { grid-template-columns: 1fr; } }
+@media (min-width: 1025px) {
+  .gallery--catalog { grid-template-columns: repeat(3, 1fr); }
+  .gallery--tall, .gallery--sprays { grid-template-columns: repeat(4, 1fr); }
+}
+.gallery--catalog .photo img { height: auto; aspect-ratio: 1000 / 505; }
+.gallery--sprays .photo img { height: auto; aspect-ratio: 3 / 2; }
+.gallery--tall .photo img { height: auto; aspect-ratio: 3 / 4; }
+.gallery--three { grid-template-columns: 1fr; }
+@media (min-width: 768px) { .gallery--three { grid-template-columns: repeat(3, 1fr); } }
+.gallery--three .photo img { height: auto; aspect-ratio: 7 / 5; }
+/* studio coffin shots: show the whole coffin, fill the gaps with the photo's own wall and floor greys */
+.photo--catalog img { object-fit: contain; background: linear-gradient(#d9d9d9 50%, #939393 50%); }
+
 /* Six menu items: keep them on one line on smaller laptops */
 .nav-link { white-space: nowrap; }
 @media (min-width: 1025px) and (max-width: 1179px) {
