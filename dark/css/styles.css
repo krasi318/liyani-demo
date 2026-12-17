@@ -1325,7 +1325,7 @@ html:not(.js) .faq-panel { grid-template-rows: 1fr; visibility: visible; }
   place-items: center;
   background:
     radial-gradient(ellipse 50% 40% at 50% 46%, rgba(201, 164, 92, .11), transparent 70%),
-    var(--paper);
+    var(--black);
   transition: opacity .4s ease-out, visibility 0s linear .4s;
   will-change: opacity;
   animation: preloader-fallback .5s 5s forwards;
