@@ -1,0 +1,231 @@
+/* ЛИЯНИ – Погребална агенция · main.js (vanilla, deferred) */
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  var hasIO = 'IntersectionObserver' in window;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  var toArray = function (list) { return Array.prototype.slice.call(list); };
+
+  /* ---------- Intro loader: logo and bar while the first page loads ---------- */
+  // The inline script in <head> adds .is-loading only when entering the site.
+  var introQueue = root.classList.contains('is-loading') ? [] : null;
+  function afterIntro(fn) { if (introQueue) introQueue.push(fn); else fn(); }
+  (function () {
+    if (!introQueue) return;
+    var bar = document.querySelector('.preloader-bar span');
+    var barDone = !bar, loaded = false, finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      root.classList.add('is-loaded');            // fade out right as the bar reaches the end
+      var queue = introQueue;
+      introQueue = null;
+      queue.forEach(function (fn) { fn(); });
+      setTimeout(function () { root.classList.remove('is-loading', 'is-loaded'); }, 450);
+    }
+    function check() { if (barDone && loaded) finish(); }
+    if (bar) {
+      bar.addEventListener('animationend', function () { barDone = true; check(); });
+      setTimeout(function () { barDone = true; check(); }, 1200);   // in case animationend is missed
+    }
+    if (document.readyState === 'complete') loaded = true;
+    else window.addEventListener('load', function () { loaded = true; check(); });
+    check();
+    setTimeout(finish, 4000);
+  })();
+
+  /* ---------- "Услуги" dropdown: hover, click and keyboard ---------- */
+  toArray(document.querySelectorAll('[data-dropdown]')).forEach(function (item) {
+    var btn = item.querySelector('[data-dropdown-toggle]');
+    var menu = item.querySelector('[data-dropdown-menu]');
+    if (!btn || !menu) return;
+    var links = toArray(menu.querySelectorAll('a'));
+    var closeTimer = null;
+    var openedByHover = false;
+
+    function isOpen() { return item.classList.contains('is-open'); }
+    function open(focus) {
+      clearTimeout(closeTimer);
+      item.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+      if (focus === 'first' && links[0]) links[0].focus();
+      if (focus === 'last' && links.length) links[links.length - 1].focus();
+    }
+    function close(returnFocus) {
+      clearTimeout(closeTimer);
+      openedByHover = false;
+      item.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      if (returnFocus) btn.focus();
+    }
+
+    btn.addEventListener('click', function () {
+      // A click right after hover-open pins the menu open instead of closing it.
+      if (openedByHover) { openedByHover = false; return; }
+      if (isOpen()) close(); else open();
+    });
+
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); open('first'); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); open('last'); }
+    });
+
+    menu.addEventListener('keydown', function (e) {
+      var i = links.indexOf(document.activeElement);
+      var next = null;
+      if (e.key === 'ArrowDown') next = links[(i + 1) % links.length];
+      else if (e.key === 'ArrowUp') next = links[(i - 1 + links.length) % links.length];
+      else if (e.key === 'Home') next = links[0];
+      else if (e.key === 'End') next = links[links.length - 1];
+      if (next) { e.preventDefault(); next.focus(); }
+    });
+
+    item.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(true); }
+    });
+
+    item.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !item.contains(e.relatedTarget)) close();
+    });
+
+    item.addEventListener('mouseenter', function () {
+      if (!canHover.matches) return;
+      clearTimeout(closeTimer);
+      if (!isOpen()) { openedByHover = true; open(); }
+    });
+    item.addEventListener('mouseleave', function () {
+      if (!canHover.matches) return;
+      closeTimer = setTimeout(function () { close(); }, 220);
+    });
+
+    document.addEventListener('click', function (e) {
+      if (isOpen() && !item.contains(e.target)) close();
+    });
+  });
+
+  /* ---------- Mobile full-screen menu ---------- */
+  var menuEl = document.getElementById('mobile-menu');
+  var menuOpenBtn = document.querySelector('[data-menu-open]');
+  if (menuEl && menuOpenBtn) {
+    var menuCloseBtn = menuEl.querySelector('[data-menu-close]');
+    var lastFocus = null;
+
+    var focusables = function () {
+      return toArray(menuEl.querySelectorAll('a[href], button:not([disabled])'));
+    };
+    var openMenu = function () {
+      lastFocus = document.activeElement;
+      menuEl.classList.add('is-open');
+      menuEl.setAttribute('aria-hidden', 'false');
+      menuOpenBtn.setAttribute('aria-expanded', 'true');
+      root.classList.add('menu-open');
+      setTimeout(function () { (menuCloseBtn || focusables()[0]).focus(); }, 60);
+    };
+    var closeMenu = function (restoreFocus) {
+      if (!menuEl.classList.contains('is-open')) return;
+      menuEl.classList.remove('is-open');
+      menuEl.setAttribute('aria-hidden', 'true');
+      menuOpenBtn.setAttribute('aria-expanded', 'false');
+      root.classList.remove('menu-open');
+      if (restoreFocus !== false) (lastFocus || menuOpenBtn).focus();
+    };
+
+    menuOpenBtn.addEventListener('click', openMenu);
+    if (menuCloseBtn) menuCloseBtn.addEventListener('click', function () { closeMenu(); });
+
+    menuEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeMenu(); return; }
+      if (e.key !== 'Tab') return;
+      var items = focusables();
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    toArray(menuEl.querySelectorAll('a[href]')).forEach(function (a) {
+      a.addEventListener('click', function () { closeMenu(false); });
+    });
+
+    window.matchMedia('(min-width: 981px)').addEventListener('change', function (mq) {
+      if (mq.matches) closeMenu(false);
+    });
+  }
+
+  /* ---------- Floating call button ----------
+     Hidden while the hero phone button ([data-phone-anchor]) or another large
+     phone number ([data-phone-big]) is on screen, so two big numbers never compete. */
+  var fab = document.querySelector('[data-float-call]');
+  if (fab) {
+    var watched = toArray(document.querySelectorAll('[data-phone-anchor], [data-phone-big]'));
+    if (!watched.length || !hasIO) {
+      fab.classList.add('is-visible');
+    } else {
+      var onScreen = [];
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var i = onScreen.indexOf(entry.target);
+          if (entry.isIntersecting && i === -1) onScreen.push(entry.target);
+          if (!entry.isIntersecting && i !== -1) onScreen.splice(i, 1);
+        });
+        fab.classList.toggle('is-visible', onScreen.length === 0);
+      }, { threshold: 0 });
+      watched.forEach(function (el) { io.observe(el); });
+    }
+  }
+
+  /* ---------- Fade-up on scroll ---------- */
+  var reveals = toArray(document.querySelectorAll('.reveal'));
+  if (hasIO && !reduceMotion.matches) {
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          ro.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    afterIntro(function () { reveals.forEach(function (el) { ro.observe(el); }); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Tabs (documents) ---------- */
+  toArray(document.querySelectorAll('[data-tabs]')).forEach(function (wrap) {
+    var tabs = toArray(wrap.querySelectorAll('[role="tab"]'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var selected = t === tab;
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        t.tabIndex = selected ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !selected;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+  });
+
+  /* ---------- FAQ accordion ---------- */
+  toArray(document.querySelectorAll('[data-accordion] .faq-btn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.faq-item');
+      var willOpen = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      item.classList.toggle('is-open', willOpen);
+    });
+  });
+})();
