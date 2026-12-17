@@ -1707,7 +1707,8 @@ html:not(.js) .cem-map-wrap { display: none; }
   max-width: 900px;
   margin: clamp(28px, 4vw, 40px) auto 0;
 }
-@media (min-width: 768px) { .quick-links { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1025px) { .quick-links { grid-template-columns: repeat(3, 1fr); max-width: none; } }
+@media (min-width: 600px) and (max-width: 1024px) { .quick-links { grid-template-columns: 1fr 1fr; } .quick-links > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .quick-link {
   display: flex;
   align-items: center;
