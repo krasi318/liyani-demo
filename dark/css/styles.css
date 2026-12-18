@@ -1827,6 +1827,82 @@ html:not(.js) .cem-map-wrap { display: none; }
 @media (min-width: 1025px) { .gallery--linings { grid-template-columns: repeat(3, 1fr); } }
 .gallery--linings .photo img { height: auto; aspect-ratio: 360 / 200; object-fit: contain; background: #20272A; }
 
+/* ---------- Reviews ("Какво споделят за нас") ---------- */
+.reviews {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: clamp(32px, 5vw, 48px);
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 100%;
+  padding: 24px 24px 20px;
+  background: var(--surface, var(--charcoal));
+  border: 1px solid var(--line-gold);
+  color: var(--ink, var(--ivory));
+}
+@media (min-width: 700px) { .review { flex-basis: calc((100% - 20px) / 2); } }
+@media (min-width: 1025px) { .review { flex-basis: calc((100% - 40px) / 3); } }
+@media (max-width: 699px) {          /* phones: swipe sideways */
+  .reviews {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 4px var(--gutter) 14px;
+    scroll-padding-inline: var(--gutter);
+  }
+  .review { flex: 0 0 86%; scroll-snap-align: start; }
+}
+.review-head { display: flex; align-items: center; gap: 14px; }
+.review-avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--line-gold);
+  object-fit: cover;
+}
+.review-avatar--letter {
+  display: grid;
+  place-items: center;
+  background: var(--gold-gradient);
+  color: var(--on-gold, #14110D);
+  font: 600 1.5rem/1 var(--font-serif);
+}
+.review-name { margin: 0; font: 600 1.1875rem/1.2 var(--font-serif); }
+.review-stars { display: flex; gap: 3px; margin: 6px 0 0; }
+.review-stars .star { width: 17px; height: 17px; fill: #D4A73C; }
+.review-text { margin-top: 16px; }
+.review-text p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.review.is-open .review-text p { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.review-more {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--gold-text, var(--gold-light));
+  font: 700 .9375rem var(--font-sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.review-more[hidden] { display: none; }
+.review-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
 /* Six menu items: keep them on one line on smaller laptops */
 .nav-link { white-space: nowrap; }
 @media (min-width: 1025px) and (max-width: 1259px) {

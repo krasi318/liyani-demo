@@ -171,6 +171,24 @@
     }
   }
 
+  /* ---------- Reviews: "Прочети повече" only where the text is cut off ---------- */
+  toArray(document.querySelectorAll('.review')).forEach(function (card) {
+    var text = card.querySelector('.review-text p');
+    var btn = card.querySelector('.review-more');
+    if (!text || !btn) return;
+    function check() {
+      if (!card.classList.contains('is-open')) btn.hidden = text.scrollHeight <= text.clientHeight + 2;
+    }
+    check();
+    window.addEventListener('resize', check);
+    window.addEventListener('load', check);
+    btn.addEventListener('click', function () {
+      var open = card.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Скрий' : 'Прочети повече';
+    });
+  });
+
   /* ---------- Floating call button ----------
      Always on screen (desktop). Phones and tablets get the call bar instead (CSS only). */
   var fab = document.querySelector('[data-float-call]');
