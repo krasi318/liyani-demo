@@ -156,26 +156,9 @@
   }
 
   /* ---------- Floating call button ----------
-     Hidden while the hero phone button ([data-phone-anchor]) or another large
-     phone number ([data-phone-big]) is on screen, so two big numbers never compete. */
+     Always on screen (desktop). Phones and tablets get the call bar instead (CSS only). */
   var fab = document.querySelector('[data-float-call]');
-  if (fab) {
-    var watched = toArray(document.querySelectorAll('[data-phone-anchor], [data-phone-big]'));
-    if (!watched.length || !hasIO) {
-      fab.classList.add('is-visible');
-    } else {
-      var onScreen = [];
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          var i = onScreen.indexOf(entry.target);
-          if (entry.isIntersecting && i === -1) onScreen.push(entry.target);
-          if (!entry.isIntersecting && i !== -1) onScreen.splice(i, 1);
-        });
-        fab.classList.toggle('is-visible', onScreen.length === 0);
-      }, { threshold: 0 });
-      watched.forEach(function (el) { io.observe(el); });
-    }
-  }
+  if (fab) fab.classList.add('is-visible');
 
   /* ---------- Fade-up on scroll ---------- */
   var reveals = toArray(document.querySelectorAll('.reveal'));
