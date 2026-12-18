@@ -1821,9 +1821,12 @@ html:not(.js) .cem-map-wrap { display: none; }
 
 /* Six menu items: keep them on one line on smaller laptops */
 .nav-link { white-space: nowrap; }
-@media (min-width: 1025px) and (max-width: 1179px) {
-  .nav-link { padding-inline: 8px; }
-  .brand-full { height: 64px; }
+@media (min-width: 1025px) and (max-width: 1259px) {
+  .nav-link { padding-inline: 7px; }
+  .brand-full { height: 60px; }
+}
+@media (min-width: 1025px) and (max-width: 1139px) {
+  .nav-link { padding-inline: 5px; font-size: .9375rem; }
 }
 
 /* ---------- Intro loader ----------
