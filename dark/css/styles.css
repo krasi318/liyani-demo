@@ -1776,6 +1776,47 @@ html:not(.js) .cem-map-wrap { display: none; }
   .float-call-label { margin-right: -26px; padding: 15px 40px 15px 24px; font-size: 1.25rem; }
 }
 
+/* ---------- Urns, crosses, memorial food ---------- */
+.gallery-subtitle {
+  margin: clamp(28px, 4vw, 40px) 0 14px;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.gallery--mini { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (min-width: 600px) { .gallery--mini { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1025px) { .gallery--mini { grid-template-columns: repeat(6, 1fr); gap: 14px; } }
+.gallery--mini .photo img { height: auto; aspect-ratio: 4 / 3; }
+.gallery--mini .photo figcaption { margin-top: 6px; font-size: .75rem; letter-spacing: .05em; line-height: 1.35; }
+.gallery--mini .photo-link::after { width: 28px; height: 28px; right: 6px; bottom: 6px; background-size: 15px; }
+.gallery--crosses, .gallery--food { grid-template-columns: 1fr; }
+@media (min-width: 600px) { .gallery--crosses, .gallery--food { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1025px) { .gallery--crosses, .gallery--food { grid-template-columns: repeat(3, 1fr); } }
+.gallery--crosses .photo img { height: auto; aspect-ratio: 640 / 448; object-fit: contain; background: #fff; }
+.gallery--food .photo img { height: auto; aspect-ratio: 1200 / 674; }
+.lightbox-img { min-width: min(460px, 88vw); object-fit: contain; }   /* small originals open larger */
+
+/* ---------- Burial page: three links stacked + one tall link ---------- */
+.quick-links.quick-links--stack { grid-template-columns: 1fr; max-width: 980px; }
+.quick-links-col { display: grid; gap: 16px; }
+@media (min-width: 768px) {
+  .quick-links.quick-links--stack { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+}
+.quick-link--tall {
+  background: #14110D;
+  color: #F2ECE1;
+  border-color: var(--gold);
+}
+.quick-link--tall .quick-link-text strong { color: #E8CF95; }
+.quick-link--tall .quick-link-text span { color: #CFC6B6; }
+.quick-link--tall:hover { background: #1C1813; }
+@media (min-width: 768px) {
+  .quick-link--tall { flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px; padding: 30px 28px; }
+  .quick-link--tall .quick-link-text { flex: 0 0 auto; }
+  .quick-link--tall .quick-link-text strong { font-size: 1.875rem; }
+  .quick-link--tall > .icon { width: 28px; height: 28px; }
+}
+
 /* Six menu items: keep them on one line on smaller laptops */
 .nav-link { white-space: nowrap; }
 @media (min-width: 1025px) and (max-width: 1179px) {
