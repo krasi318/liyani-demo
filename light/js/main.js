@@ -155,6 +155,22 @@
     });
   }
 
+  /* ---------- Links to a section (e.g. traurni-stoki.html#urni) ----------
+     Land on the section again once the page and the intro loader are done,
+     unless the visitor has already started scrolling. */
+  if (location.hash.length > 1) {
+    var hashTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (hashTarget) {
+      var userScrolled = false;
+      ['wheel', 'touchmove', 'keydown'].forEach(function (ev) {
+        window.addEventListener(ev, function () { userScrolled = true; }, { once: true, passive: true });
+      });
+      var land = function () { if (!userScrolled) hashTarget.scrollIntoView({ block: 'start' }); };
+      if (document.readyState === 'complete') afterIntro(land);
+      else window.addEventListener('load', function () { afterIntro(land); });
+    }
+  }
+
   /* ---------- Floating call button ----------
      Always on screen (desktop). Phones and tablets get the call bar instead (CSS only). */
   var fab = document.querySelector('[data-float-call]');
