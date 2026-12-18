@@ -1856,6 +1856,10 @@ html:not(.js) .cem-map-wrap { display: none; }
   .quick-link--tall > .icon { width: 28px; height: 28px; }
 }
 
+/* ---------- One goods link (cremation, memorial pages) ---------- */
+.quick-links.quick-links--single { grid-template-columns: 1fr; max-width: 640px; }
+.gallery-title[id] { scroll-margin-top: 120px; }
+
 /* Six menu items: keep them on one line on smaller laptops */
 .nav-link { white-space: nowrap; }
 @media (min-width: 1025px) and (max-width: 1179px) {
