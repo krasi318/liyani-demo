@@ -23,6 +23,15 @@ for d in ("assets", "css", "js", "vendor"):
     shutil.copytree(SRC / d, DST / d, ignore=shutil.ignore_patterns("logo-original.png", "new"))
 for old in DST.glob("*.html"):
     old.unlink()
+# Live only: cookie consent + Google Ads conversion tracking (tools/live/consent.js)
+CONSENT = Path(__file__).resolve().parent / "live" / "consent.js"
+CONSENT_TAG = '<script src="js/consent.js?v=1" defer></script>\n</head>'
+shutil.copy(CONSENT, DST / "js" / "consent.js")
+
 for f in list(SRC.glob("*.html")) + [SRC / "robots.txt", SRC / "sitemap.xml"]:
-    (DST / f.name).write_text(absolute(f.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+    text = absolute(f.read_text(encoding="utf-8"))
+    if f.suffix == ".html":
+        assert text.count("</head>") == 1, f
+        text = text.replace("</head>", CONSENT_TAG)
+    (DST / f.name).write_text(text, encoding="utf-8", newline="\n")
 print("built", DST)
