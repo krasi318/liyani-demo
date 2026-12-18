@@ -1819,6 +1819,12 @@ html:not(.js) .cem-map-wrap { display: none; }
 .quick-links.quick-links--single { grid-template-columns: 1fr; max-width: 640px; }
 .gallery-title[id] { scroll-margin-top: 120px; }
 
+/* ---------- Coffin linings (small originals on a dark backdrop) ---------- */
+.gallery--linings { grid-template-columns: 1fr; }
+@media (min-width: 600px) { .gallery--linings { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1025px) { .gallery--linings { grid-template-columns: repeat(3, 1fr); } }
+.gallery--linings .photo img { height: auto; aspect-ratio: 360 / 200; object-fit: contain; background: #20272A; }
+
 /* Six menu items: keep them on one line on smaller laptops */
 .nav-link { white-space: nowrap; }
 @media (min-width: 1025px) and (max-width: 1259px) {
