@@ -1763,6 +1763,14 @@ html:not(.js) .cem-map-wrap { display: none; }
 @media (max-width: 360px) { .call-bar-btn { font-size: 1rem; gap: 9px; } }
 @media print { .call-bar { display: none !important; } }
 
+/* ---------- Desktop call button: larger ---------- */
+@media (min-width: 1025px) {
+  .float-call { right: calc(32px + env(safe-area-inset-right)); bottom: calc(32px + env(safe-area-inset-bottom)); }
+  .float-call-circle { width: 74px; height: 74px; }
+  .float-call-circle .icon { width: 32px; height: 32px; }
+  .float-call-label { margin-right: -26px; padding: 15px 40px 15px 24px; font-size: 1.25rem; }
+}
+
 /* Six menu items: keep them on one line on smaller laptops */
 .nav-link { white-space: nowrap; }
 @media (min-width: 1025px) and (max-width: 1179px) {
