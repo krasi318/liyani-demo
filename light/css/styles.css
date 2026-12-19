@@ -1901,6 +1901,79 @@ html:not(.js) .cem-map-wrap { display: none; }
 .review-more[hidden] { display: none; }
 .review-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
+/* ---------- Prices page (ceni.html) and package boxes ---------- */
+.pkg-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: 1040px;
+  margin: clamp(32px, 5vw, 48px) auto 0;
+}
+@media (min-width: 860px) { .pkg-grid { grid-template-columns: 1fr 1fr; } }
+.pkg-grid--single { max-width: 640px; margin-top: 0; }
+@media (min-width: 860px) { .pkg-grid--single { grid-template-columns: 1fr; } }
+.pkg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 4vw, 44px);
+  background:
+    radial-gradient(ellipse 70% 90% at 0% 0%, rgba(201, 164, 92, .10), transparent 60%),
+    var(--surface, var(--charcoal));
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 60px -30px var(--glow);
+  overflow: hidden;
+}
+.pkg h3 { margin-top: 10px; font-size: clamp(1.75rem, 3vw, 2.125rem); font-weight: 500; line-height: 1.15; }
+.pkg-price {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--gold-text, var(--gold-light));
+}
+.pkg-list { flex: 1; margin: 26px 0 28px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.pkg-list li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pkg-list .icon { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--gold); }
+.pkg .link-arrow { align-self: flex-start; }
+
+.price-groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(36px, 5vw, 52px) 56px;
+  max-width: 1040px;
+  margin: clamp(32px, 5vw, 48px) auto 0;
+}
+@media (min-width: 900px) { .price-groups { grid-template-columns: 1fr 1fr; align-items: start; } }
+.price-group h3 { padding-bottom: 12px; border-bottom: 1px solid var(--gold); font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
+.price-table { width: 100%; border-collapse: collapse; }
+.price-table th, .price-table td {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: baseline;
+  font-weight: 500;
+}
+.price-table th { padding-right: 18px; }
+.price-table td {
+  text-align: right;
+  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--gold-text, var(--gold-light));
+}
+.price-table td.price-ask {
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.price-sub { display: block; margin-top: 2px; color: var(--muted); font-size: .8125rem; font-weight: 400; }
+.price-list-note { max-width: 1040px; margin: clamp(40px, 6vw, 56px) auto 0; }
+.price-list-note a { white-space: normal; text-decoration: underline; text-underline-offset: 3px; }
+
 /* Six menu items: keep them on one line on smaller laptops */
 .nav-link { white-space: nowrap; }
 @media (min-width: 1025px) and (max-width: 1259px) {
